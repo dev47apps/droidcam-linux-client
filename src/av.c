@@ -168,10 +168,16 @@ server_wait:
         if (RecvAll(buf, 4, videoSocket) <= 0)
             break;
 
-        f->length = le32toh(*(uint32_t*) buf);
-        if (RecvAll((const char*)f->data, f->length, videoSocket) <= 0)
+        len = le32toh(*(uint32_t*) buf);
+        if (len <= 0 || len > decoder_max_packet_size()) {
+            errprint("got invalid frame of size %d\n", len);
+            break;
+        }
+
+        if (RecvAll((const char*)f->data, len, videoSocket) <= 0)
             break;
 
+        f->length = len;
         push_jpg_frame(f, false);
     }
 

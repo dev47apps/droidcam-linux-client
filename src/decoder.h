@@ -41,6 +41,7 @@ JPGFrame* pull_empty_jpg_frame(void);
 JPGFrame* pull_ready_jpg_frame(void);
 void push_jpg_frame(JPGFrame*, bool empty);
 void process_frame(JPGFrame*);
+int decoder_max_packet_size();
 int decoder_get_video_width();
 int decoder_get_video_height();
 int decoder_horizontal_flip();

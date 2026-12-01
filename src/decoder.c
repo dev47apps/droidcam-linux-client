@@ -186,7 +186,7 @@ int decoder_prepare_video(char * header) {
         return 0;
     }
 
-    if (jpg_decoder.m_width <= 0 || jpg_decoder.m_height <= 0) {
+    if (jpg_decoder.m_width <= 0 || jpg_decoder.m_height <= 0 || jpg_decoder.m_width > 9999 || jpg_decoder.m_height > 9999) {
         MSG_ERROR("Invalid data stream!");
         return 0;
     }
@@ -424,6 +424,10 @@ JPGFrame* pull_empty_jpg_frame(void) {
 
 JPGFrame* pull_ready_jpg_frame(void) {
     return (JPGFrame*) queue_next(&decode_queue, jpg_decoder.m_BufferLimit);
+}
+
+int decoder_max_packet_size() {
+    return jpg_decoder.m_Yuv420Size;
 }
 
 int decoder_get_video_width() {
